@@ -13,11 +13,15 @@ import com.atsuishio.superbwarfare.entity.vehicle.remote.RCOperatorBodyEntity
 import com.atsuishio.superbwarfare.entity.vehicle.utils.VehicleVecUtils.transformPosition
 import com.atsuishio.superbwarfare.init.ModDamageTypes
 import com.atsuishio.superbwarfare.item.gun.GunItem
+import com.atsuishio.superbwarfare.network.message.receive.MountReleaseMessage
 import com.atsuishio.superbwarfare.tools.CustomExplosion
 import com.atsuishio.superbwarfare.tools.DamageHandler
+import com.atsuishio.superbwarfare.tools.sameWith
+import com.atsuishio.superbwarfare.tools.sendPacket
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.server.level.ServerLevel
+import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.item.ItemEntity
@@ -89,18 +93,23 @@ open class VehicleMounts(protected val vehicle: VehicleEntity) {
         return Vec3(point.x, point.y, point.z)
     }
 
-    open fun previewInstallation(slotId: String, source: ItemStack): Installed? {
-        if (releasing || vehicle.isWreck || vehicle.health <= 0 || vehicle.isRemoved || source.isEmpty ||
-            getInstalled(slotId) != null) return null
+    @JvmOverloads
+    open fun previewInstallation(slotId: String, source: ItemStack, maxItems: Int = Int.MAX_VALUE): Installed? {
+        if (releasing || vehicle.isWreck || vehicle.health <= 0 || vehicle.isRemoved || source.isEmpty) return null
         val slot = slots().firstOrNull { it.id == slotId } ?: return null
         if (slot.builtInDefinition != null) return null
+        val current = getInstalled(slotId)
+        if (current != null && (!(current.stack sameWith source) || !current.stack.areCapsCompatible(source))) return null
+        val currentCount = current?.stack?.count ?: 0
         for (definitionId in slot.definitions) {
+            if (current != null && current.definitionId != definitionId) continue
             val definition = getDefinition(definitionId) ?: continue
             if (!definition.ingredient.matches(source)) continue
-            val count = minOf(capacity(slot, definition, source), source.count)
+            val stack = current?.stack ?: source
+            val count = minOf(capacity(slot, definition, stack) - currentCount, source.count, maxItems)
             if (count <= 0) continue
-            val stack = source.copyWithCount(count)
-            if (definition.action.type != Type.GUN || supportsGun(stack)) return Installed(definitionId, stack)
+            val combined = stack.copyWithCount(currentCount + count)
+            if (definition.action.type != Type.GUN || supportsGun(combined)) return Installed(definitionId, combined)
         }
         return null
     }
@@ -111,11 +120,13 @@ open class VehicleMounts(protected val vehicle: VehicleEntity) {
         return minOf(slot.capacity, definition?.capacity ?: 64, stack.maxStackSize, actionLimit)
     }
 
-    open fun install(slotId: String, source: ItemStack, consumeItems: Boolean = true): Boolean {
+    @JvmOverloads
+    open fun install(slotId: String, source: ItemStack, consumeItems: Boolean = true, maxItems: Int = Int.MAX_VALUE): Boolean {
         if (vehicle.level() !is ServerLevel) return false
-        val installed = previewInstallation(slotId, source) ?: return false
+        val installed = previewInstallation(slotId, source, maxItems) ?: return false
+        val previousCount = getInstalled(slotId)?.stack?.count ?: 0
         setInstalled(slotId, installed)
-        if (consumeItems) source.shrink(installed.stack.count)
+        if (consumeItems) source.shrink(installed.stack.count - previousCount)
         return true
     }
 
@@ -247,7 +258,11 @@ open class VehicleMounts(protected val vehicle: VehicleEntity) {
             Type.DETONATE -> detonate(mount, player)
             Type.DROP_ITEM -> dropCargo(mount.slot, mount.definition.action)
             Type.GUN -> Unit
-            else -> releaseOne(mount, player)
+            else -> {
+                if (releaseOne(mount, player)) {
+                    (player as? ServerPlayer)?.sendPacket(MountReleaseMessage)
+                }
+            }
         }
     }
 

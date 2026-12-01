@@ -1,10 +1,12 @@
 package com.atsuishio.superbwarfare.client.renderer.projectile
 
 import com.atsuishio.superbwarfare.Mod.Companion.loc
+import com.atsuishio.superbwarfare.client.renderer.entity.MountDisplayRenderer
 import com.atsuishio.superbwarfare.entity.projectile.BasicGeoProjectileEntity
 import com.atsuishio.superbwarfare.entity.projectile.FastThrowableProjectile
 import com.atsuishio.superbwarfare.entity.vehicle.utils.VehicleVecUtils
 import com.github.mcmodderanchor.simplebedrockmodel.v1.client.renderer.BedrockModelRenderTypes
+import com.github.mcmodderanchor.simplebedrockmodel.v2.common.model.runtime.BakedModelInstance
 import com.maydaymemory.mae.basic.ArrayPoseBuilder
 import com.maydaymemory.mae.basic.ZYXBoneTransformFactory
 import com.maydaymemory.mae.blend.EulerAdditiveBlender
@@ -19,9 +21,11 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider
 import net.minecraft.client.renderer.texture.OverlayTexture
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.world.entity.Entity
+import org.joml.Matrix3f
+import org.joml.Matrix4f
 
 open class BasicProjectileRenderer<T>(manager: EntityRendererProvider.Context, private val modelScale: Float = 1f) :
-    EntityRenderer<T>(manager) where T : Entity, T : BasicGeoProjectileEntity {
+    EntityRenderer<T>(manager), MountDisplayRenderer where T : Entity, T : BasicGeoProjectileEntity {
     override fun getTextureLocation(entity: T): ResourceLocation {
         val (_, namespace, id) = entity.type.descriptionId.split(".")
         return ResourceLocation.fromNamespaceAndPath(namespace, "textures/bedrock/projectile/$id.png")
@@ -49,6 +53,32 @@ open class BasicProjectileRenderer<T>(manager: EntityRendererProvider.Context, p
         buffer: MultiBufferSource,
         packedLight: Int
     ) {
+        renderProjectile(entity, yaw, partialTick, poseStack, buffer, packedLight, null, false)
+    }
+
+    override fun renderWithMountAnchor(
+        entity: Entity,
+        yaw: Float,
+        partialTick: Float,
+        poseStack: PoseStack,
+        buffer: MultiBufferSource,
+        packedLight: Int,
+        anchorBone: String
+    ) {
+        val projectile = entity as? T ?: return
+        renderProjectile(projectile, yaw, partialTick, poseStack, buffer, packedLight, anchorBone, true)
+    }
+
+    private fun renderProjectile(
+        entity: T,
+        yaw: Float,
+        partialTick: Float,
+        poseStack: PoseStack,
+        buffer: MultiBufferSource,
+        packedLight: Int,
+        anchorBone: String?,
+        mountDisplay: Boolean
+    ) {
         if (entity is FastThrowableProjectile) {
             if (entity.syncedTick <= entity.getHiddenTicks()) return
         } else {
@@ -57,21 +87,39 @@ open class BasicProjectileRenderer<T>(manager: EntityRendererProvider.Context, p
 
         val instance = entity.getModelInstance() ?: return
 
+        // 先应用动画，这样 mounted_pos 之类的定位骨骼也能拿到动画后的姿态
+        val animation = entity.getAnimationInstance()
+        if (animation != null) {
+            animation.context.partialTick = partialTick
+            animation.tick()
+            instance.applyPose(BLENDER.blend(instance.bindPose, animation.getPose()))
+        }
+
         poseStack.pushPose()
 
-        poseStack.translate(0f, entity.bbHeight / 2, 0f)
+        val lookYawDeg = VehicleVecUtils.getYRotFromVector(entity.lookAngle).toFloat()
+        val lookPitchDeg = -VehicleVecUtils.getXRotFromVector(entity.lookAngle).toFloat() + 180f
+
+        val mountYawDeg = if (mountDisplay) 180f else 0f
+        val anchorTransform = if (mountDisplay && anchorBone != null) {
+            mountAnchorTransform(instance, anchorBone)
+        } else {
+            null
+        }
+
+        if (anchorTransform == null) {
+            poseStack.translate(0f, entity.bbHeight / 2, 0f)
+        }
         poseStack.scale(modelScale, modelScale, modelScale)
 
         // 十分鬼畜而神秘的写法，直接用yaw的话会导致弹体在+-180°偏航时抽搐，遂采用这种脱裤子放屁的写法
-        poseStack.mulPose(Axis.YP.rotationDegrees(VehicleVecUtils.getYRotFromVector(entity.lookAngle).toFloat()))
-        poseStack.mulPose(Axis.XP.rotationDegrees(-VehicleVecUtils.getXRotFromVector(entity.lookAngle).toFloat() + 180f))
+        poseStack.mulPose(Axis.YP.rotationDegrees(lookYawDeg + mountYawDeg))
+        poseStack.mulPose(Axis.XP.rotationDegrees(lookPitchDeg))
         poseStack.mulPose(Axis.ZP.rotationDegrees(180f))
 
-        if (entity.getAnimationInstance() != null) {
-            val ani = entity.getAnimationInstance()!!
-            ani.context.partialTick = partialTick
-            ani.tick()
-            instance.applyPose(BLENDER.blend(instance.bindPose, ani.getPose()))
+        anchorTransform?.let {
+            poseStack.mulPoseMatrix(it)
+            poseStack.last().normal().mul(Matrix3f(it))
         }
 
         val flare = instance.getBone("flare")
@@ -86,7 +134,9 @@ open class BasicProjectileRenderer<T>(manager: EntityRendererProvider.Context, p
             RenderType.entityCutout(getTextureLocation(entity)),
             BedrockModelRenderTypes.polyMeshCutout(getTextureLocation(entity)),
             packedLight,
-            OverlayTexture.NO_OVERLAY
+            OverlayTexture.NO_OVERLAY,
+            1f, 1f, 1f, 1f,
+            mountDisplay
         )
 
         val texture = entity.getEmissiveTexture()
@@ -97,7 +147,9 @@ open class BasicProjectileRenderer<T>(manager: EntityRendererProvider.Context, p
                 RenderType.entityCutout(getTextureLocation(entity)),
                 BedrockModelRenderTypes.polyMeshCutout(getTextureLocation(entity)),
                 packedLight,
-                OverlayTexture.NO_OVERLAY
+                OverlayTexture.NO_OVERLAY,
+                1f, 1f, 1f, 1f,
+                mountDisplay
             )
         }
 
@@ -126,6 +178,15 @@ open class BasicProjectileRenderer<T>(manager: EntityRendererProvider.Context, p
         }
 
         poseStack.popPose()
+    }
+
+    private fun mountAnchorTransform(instance: BakedModelInstance, anchorBone: String): Matrix4f? {
+        val bone = instance.getBone(anchorBone) ?: return null
+        val pivot = bone.definition()
+        val inverse = Matrix4f(bone.getGlobalTransform(instance)).invert()
+        return Matrix4f()
+            .translate(-pivot.pivotX(), -pivot.pivotY(), -pivot.pivotZ())
+            .mul(inverse)
     }
 
     companion object {

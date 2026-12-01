@@ -16,19 +16,18 @@
 					"pivot": [0, 0, 0]
 				},
 				{
-					"name": "driver_camera",
+					"name": "mount_pos",
 					"parent": "root",
-					"pivot": [0, 1.65, -2.8]
+					"pivot": [0, 1.25, 0]
 				},
 				{
-					"name": "driver_zoom_camera",
+					"name": "turret",
 					"parent": "root",
-					"pivot": [0, 1.2, 0],
-					"rotation": [90, 0, 0]
+					"pivot": [0, 1.65, -2.3]
 				},
 				{
-					"name": "camera",
-					"parent": "root",
+					"name": "barrel",
+					"parent": "turret",
 					"pivot": [0, 1.65, -2.3],
 					"cubes": [
 						{
@@ -44,6 +43,16 @@
 							}
 						}
 					]
+				},
+				{
+					"name": "driver_3p_camera",
+					"parent": "barrel",
+					"pivot": [0, 8, 16]
+				},
+				{
+					"name": "driver_camera",
+					"parent": "barrel",
+					"pivot": [0, 1.65, -2.8]
 				},
 				{
 					"name": "body",
@@ -360,41 +369,6 @@
 					]
 				},
 				{
-					"name": "mount_pos",
-					"parent": "body",
-					"pivot": [0, 1.25, 0]
-				},
-				{
-					"name": "mount_pos1",
-					"parent": "body",
-					"pivot": [-1.45, 1.8, -3.45]
-				},
-				{
-					"name": "mount_pos2",
-					"parent": "body",
-					"pivot": [1.45, 1.8, -3.45]
-				},
-				{
-					"name": "mount_pos3",
-					"parent": "body",
-					"pivot": [-1.45, 1.8, 0]
-				},
-				{
-					"name": "mount_pos4",
-					"parent": "body",
-					"pivot": [1.45, 1.8, 0]
-				},
-				{
-					"name": "mount_pos5",
-					"parent": "body",
-					"pivot": [-1.45, 1.8, 3.45]
-				},
-				{
-					"name": "mount_pos6",
-					"parent": "body",
-					"pivot": [1.45, 1.8, 3.45]
-				},
-				{
 					"name": "move_wingFL",
 					"parent": "root",
 					"pivot": [4.87422, 3, -2.96641],
@@ -633,11 +607,6 @@
 							}
 						}
 					]
-				},
-				{
-					"name": "driver_3p_camera",
-					"parent": "root",
-					"pivot": [0, 8, 16]
 				}
 			]
 		}
