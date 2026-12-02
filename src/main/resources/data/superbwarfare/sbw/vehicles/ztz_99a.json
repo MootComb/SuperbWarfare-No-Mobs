@@ -52,9 +52,7 @@
         "ZoomBone": "driver_zoom_camera"
       },
       "Transform": "Turret",
-      "Position": [
-        0.625, -0.413, 1.063
-      ],
+      "Position": [0.625, -0.413, 1.063],
       "Weapons": ["Cannon", "MachineGun"],
       "CanRotateHead": false,
       "MinPitch": -5,
@@ -64,7 +62,8 @@
         "Transform": "Vehicle",
         "Position": [3.3, 0.375, 0]
       },
-      "HasThermalImaging": true
+      "HasThermalImaging": true,
+      "Turrets": ["main"]
     },
     {
       "HidePassenger": true,
@@ -188,9 +187,7 @@
         "Fire3PVeryFar": "superbwarfare:ztz_99a_veryfar",
         "VehicleReload": "superbwarfare:ztz_99a_reload",
         "Change": "superbwarfare:into_cannon",
-        "CancellableSounds": [
-          "superbwarfare:ztz_99a_reload"
-        ]
+        "CancellableSounds": ["superbwarfare:ztz_99a_reload"]
       },
       "SoundRadius": 32,
       "ShootPos": {
@@ -282,13 +279,8 @@
     "Increment": 0.02,
     "Decrement": 0.01,
     "SteeringSpeed": 0.1,
-    "EngineSoundVolume" : 0.6
+    "EngineSoundVolume": 0.6
   },
-  "TurretPos": [0, 1.875, 0.25],
-  "BarrelPos": [0, 0.47, 1.35],
-  "TurretTurnSpeed": [3.3, 3.3],
-  "TurretPitchRange": [-5, 20],
-  "TurretCustomPitch": 3,
   "PassengerWeaponStationPos": [-0.918, 1.816, -1.336],
   "PassengerWeaponStationBarrelPos": [0, 0, 0],
   "PassengerWeaponStationTurnSpeed": [15, 15],
@@ -345,22 +337,23 @@
   "Type": "Tank",
   "CollisionLevel": {
     "Level": 4,
-    "PowerLimits": [
-      [0, 0, true],
-      [0, 0, true],
-      [0.1, 0.05, false],
-      [1, 0.3, false]
-    ]
+    "PowerLimits": [[0, 0, true], [0, 0, true], [0.1, 0.05, false], [1, 0.3, false]]
   },
   "EngineSound": "superbwarfare:ztz_99a_engine",
   "HudType": "@Land",
   "TerrainCompat": [
-    [2.05, 0, 2.856], [-2.05, 0, 2.856],
-    [2.05, 0, 1.726], [-2.05, 0, 1.726],
-    [2.05, 0, 0.593], [-2.05, 0, 0.593],
-    [2.05, 0, -0.52], [-2.05, 0, -0.52],
-    [2.05, 0, -1.653], [-2.05, 0, -1.653],
-    [2.05, 0, -2.786], [-2.05, 0, -2.786]
+    [2.05, 0, 2.856],
+    [-2.05, 0, 2.856],
+    [2.05, 0, 1.726],
+    [-2.05, 0, 1.726],
+    [2.05, 0, 0.593],
+    [-2.05, 0, 0.593],
+    [2.05, 0, -0.52],
+    [-2.05, 0, -0.52],
+    [2.05, 0, -1.653],
+    [-2.05, 0, -1.653],
+    [2.05, 0, -2.786],
+    [-2.05, 0, -2.786]
   ],
   "PartHealth": {
     "Turret": 100,
@@ -368,5 +361,21 @@
     "RightWheel": 100,
     "MainEngine": 150,
     "SubEngine": 150
-  }
+  },
+  "Turrets": [
+    {
+      "Id": "main",
+      "YawBone": "turret",
+      "PitchBone": "barrel",
+      "Pivot": [0, 1.875, 0.25],
+      "BarrelPos": [0, 0.47, 1.35],
+      "TurnSpeed": [3.3, 3.3],
+      "YawRange": [-514, 514],
+      "PitchRange": [-5, 20],
+      "TurnSounds": true,
+      "DefaultPitch": -3,
+      "CustomPitch": 3,
+      "UseVehicleTurretHooks": true
+    }
+  ]
 }

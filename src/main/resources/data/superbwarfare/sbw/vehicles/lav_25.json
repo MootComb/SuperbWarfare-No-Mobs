@@ -43,7 +43,8 @@
       "Size": [0.273, 0.625, 0.625],
       "Position": [1.367, 0.625, -2.27],
       "Part": "WheelLeft"
-    },{
+    },
+    {
       "Size": [0.273, 0.625, 0.625],
       "Position": [-1.367, 0.625, 2.21],
       "Part": "WheelRight"
@@ -103,7 +104,8 @@
         "Transform": "Vehicle",
         "Position": [0, 0.375, -5]
       },
-      "HasThermalImaging": true
+      "HasThermalImaging": true,
+      "Turrets": ["main"]
     },
     {
       "HidePassenger": true,
@@ -229,9 +231,7 @@
       ],
       "ShootPos": {
         "Transform": "Barrel",
-        "Positions": [
-          [0.287, 0, 2.628]
-        ],
+        "Positions": [[0.287, 0, 2.628]],
         "Directions": ["Barrel"]
       }
     },
@@ -317,10 +317,6 @@
     "Decrement": 0.017,
     "SteeringSpeed": 0.065
   },
-  "TurretPos": [0.12, 2.51, -1.159],
-  "TurretTurnSpeed": [15, 15],
-  "TurretPitchRange": [-6, 27],
-  "BarrelPos": [-0.167, 0.358, 1.017],
   "ThirdPersonCameraPos": [0, 1, 3],
   "HasDecoy": true,
   "UpStep": 1.5,
@@ -369,19 +365,33 @@
   "Type": "APC",
   "CollisionLevel": {
     "Level": 3,
-    "PowerLimits": [
-      [0, 0, true],
-      [0, 0, true],
-      [0.15, 0.09, false]
-    ]
+    "PowerLimits": [[0, 0, true], [0, 0, true], [0.15, 0.09, false]]
   },
   "EngineSound": "superbwarfare:lav_150_engine",
   "HudType": "@Land",
   "TerrainCompat": [
-    [1.368, 0, 2.21], [-1.368, 0, 2.21],
-    [1.368, 0, 0.843], [-1.368, 0, 0.843]
-  , [1.368, 0, -0.85], [-1.368, 0, -0.85]
-  , [1.368, 0, -2.27], [-1.368, 0, -2.27]
+    [1.368, 0, 2.21],
+    [-1.368, 0, 2.21],
+    [1.368, 0, 0.843],
+    [-1.368, 0, 0.843],
+    [1.368, 0, -0.85],
+    [-1.368, 0, -0.85],
+    [1.368, 0, -2.27],
+    [-1.368, 0, -2.27]
   ],
-  "InertiaRotateRate": 1.25
+  "InertiaRotateRate": 1.25,
+  "Turrets": [
+    {
+      "Id": "main",
+      "YawBone": "turret",
+      "PitchBone": "barrel",
+      "Pivot": [0.12, 2.51, -1.159],
+      "BarrelPos": [-0.167, 0.358, 1.017],
+      "TurnSpeed": [15, 15],
+      "YawRange": [-514, 514],
+      "PitchRange": [-6, 27],
+      "TurnSounds": true,
+      "UseVehicleTurretHooks": true
+    }
+  ]
 }

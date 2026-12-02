@@ -13,7 +13,7 @@
       "Position": [0.0, 1.758, -0.469]
     },
     {
-      "Size": [2.969, 0.742, 0.820],
+      "Size": [2.969, 0.742, 0.82],
       "Position": [0.0, 1.602, 5.352]
     },
     {
@@ -29,7 +29,7 @@
     {
       "Part": "MainEngine",
       "Size": [2.578, 0.742, 0.781],
-      "Position": [0.0, 2.070, -4.922]
+      "Position": [0.0, 2.07, -4.922]
     },
     {
       "Part": "Turret",
@@ -41,7 +41,7 @@
     {
       "Part": "Turret",
       "Size": [2.031, 0.508, 0.742],
-      "Position": [0.0, 0.508, 2.070],
+      "Position": [0.0, 0.508, 2.07],
       "Transform": "Turret",
       "Rotation": "Turret"
     }
@@ -51,7 +51,7 @@
       "HidePassenger": true,
       "CameraPos": {
         "Transform": "Barrel",
-        "ZoomPosition": [0.0, 0.188, 0.760],
+        "ZoomPosition": [0.0, 0.188, 0.76],
         "Direction": "Barrel"
       },
       "CameraBone": {
@@ -70,7 +70,8 @@
         "Transform": "Vehicle",
         "Position": [3.75, 0.375, 0]
       },
-      "HasThermalImaging": true
+      "HasThermalImaging": true,
+      "Turrets": ["main"]
     },
     {
       "HidePassenger": true,
@@ -192,9 +193,7 @@
         "Fire3PVeryFar": "superbwarfare:yx_100_veryfar",
         "VehicleReload": "superbwarfare:yx_100_reload",
         "Change": "superbwarfare:into_cannon",
-        "CancellableSounds": [
-          "superbwarfare:yx_100_reload"
-        ]
+        "CancellableSounds": ["superbwarfare:yx_100_reload"]
       },
       "SoundRadius": 32,
       "ShootPos": {
@@ -395,14 +394,10 @@
     "Increment": 0.02,
     "Decrement": 0.01,
     "SteeringSpeed": 0.1,
-    "EngineSoundVolume" : 0.6
+    "EngineSoundVolume": 0.6
   },
-  "TurretPos": [0.0, 2.632, -0.539],
-  "BarrelPos": [0.0, 0.704, 0.810],
-  "TurretTurnSpeed": [7, 6],
-  "TurretPitchRange": [-4, 30],
   "PassengerWeaponStationPos": [-0.948, 1.431, -0.716],
-  "PassengerWeaponStationBarrelPos": [0.0, 0.450, 0.069],
+  "PassengerWeaponStationBarrelPos": [0.0, 0.45, 0.069],
   "PassengerWeaponStationTurnSpeed": [15, 15],
   "PassengerWeaponStationPitchRange": [-10, 60],
   "HasDecoy": true,
@@ -454,12 +449,7 @@
   "Type": "Tank",
   "CollisionLevel": {
     "Level": 4,
-    "PowerLimits": [
-      [0, 0, true],
-      [0, 0, true],
-      [0.1, 0.05, false],
-      [1, 0.3, false]
-    ]
+    "PowerLimits": [[0, 0, true], [0, 0, true], [0.1, 0.05, false], [1, 0.3, false]]
   },
   "EngineSound": "superbwarfare:yx_100_engine",
   "HudType": "@Land",
@@ -486,5 +476,19 @@
     "RightWheel": 200,
     "MainEngine": 300,
     "SubEngine": 300
-  }
+  },
+  "Turrets": [
+    {
+      "Id": "main",
+      "YawBone": "turret",
+      "PitchBone": "barrel",
+      "Pivot": [0.0, 2.632, -0.539],
+      "BarrelPos": [0.0, 0.704, 0.81],
+      "TurnSpeed": [7, 6],
+      "YawRange": [-514, 514],
+      "PitchRange": [-4, 30],
+      "TurnSounds": true,
+      "UseVehicleTurretHooks": true
+    }
+  ]
 }

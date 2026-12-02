@@ -62,6 +62,9 @@ object VehicleCameraBoneUtils {
         merged.zoomBone = override.zoomBone?.takeIf { it.isNotBlank() } ?: base.zoomBone
         merged.zoomDirection = override.zoomDirection?.takeIf { it.isNotBlank() } ?: base.zoomDirection
         merged.thirdPersonBone = override.thirdPersonBone?.takeIf { it.isNotBlank() } ?: base.thirdPersonBone
+        merged.thirdPersonDirection = override.thirdPersonDirection?.takeIf { it.isNotBlank() } ?: base.thirdPersonDirection
+        merged.hasFirstPersonFreeCamera = override.hasFirstPersonFreeCamera ?: base.hasFirstPersonFreeCamera
+        merged.hasThirdPersonFreeCamera = override.hasThirdPersonFreeCamera ?: base.hasThirdPersonFreeCamera
         return merged
     }
 
@@ -194,12 +197,6 @@ object VehicleCameraBoneUtils {
         val turretYRot = Mth.lerp(partialTicks, vehicle.turretYRotO, vehicle.turretYRot)
         val turretXRot = Mth.lerp(partialTicks, vehicle.turretXRotO, vehicle.turretXRot)
 
-        instance.getBone("turret")?.rotation?.rotationY((turretYRot + getShipYaw(vehicle)) * Mth.DEG_TO_RAD)
-
-        instance.getBone("barrel")?.rotation?.rotationX(
-            Mth.clamp(-turretXRot, vehicle.turretMinPitch, vehicle.turretMaxPitch) * Mth.DEG_TO_RAD
-        )
-
         instance.getBone("passengerWeaponStationYaw")?.rotation?.rotationY(
             Mth.lerp(partialTicks, vehicle.gunYRotO, vehicle.gunYRot) * Mth.DEG_TO_RAD
                     - turretYRot * Mth.DEG_TO_RAD
@@ -212,6 +209,18 @@ object VehicleCameraBoneUtils {
                 vehicle.passengerWeaponMaxPitch * Mth.DEG_TO_RAD
             )
         )
+
+        // 额外炮塔（hmg 等）也必须同步到骨骼；否则 HUD/旧 CameraBoneUtils 路径会拿到静态骨骼
+        for (turret in vehicle.turrets) {
+            val extraYaw = Mth.lerp(partialTicks, turret.yawO, turret.yaw)
+            instance.getBone(turret.def.yawBone)?.rotation?.rotationY(
+                (extraYaw + getShipYaw(vehicle)) * Mth.DEG_TO_RAD
+            )
+            val extraPitch = Mth.lerp(partialTicks, turret.pitchO, turret.pitch)
+            instance.getBone(turret.def.pitchBone)?.rotation?.rotationX(
+                Mth.clamp(-extraPitch, turret.renderMinPitch, turret.renderMaxPitch) * Mth.DEG_TO_RAD
+            )
+        }
     }
 
     private fun getShipYaw(vehicle: VehicleEntity): Float {

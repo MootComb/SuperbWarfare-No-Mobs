@@ -2,13 +2,9 @@
   "MaxHealth": 400,
   "MaxEnergy": 0,
   "Mass": 300,
-  "TurretPos": [0, 0.375, 0],
-  "TurretTurnSpeed": [1.25, 2],
-  "TurretPitchRange": [-5, 85],
-  "BarrelPos": [0, 2.25, -0.39375],
   "Seats": {
     "HidePassenger": true,
-    "Transform" : "Turret",
+    "Transform": "Turret",
     "Position": [0, 3.625, -2],
     "CameraBone": {
       "Bone": "driver_camera",
@@ -18,7 +14,8 @@
     "MinPitch": -6,
     "MaxPitch": 85,
     "Sensitivity": [0.42, 0.7, 0.9],
-    "Weapons": ["Main"]
+    "Weapons": ["Main"],
+    "Turrets": ["main"]
   },
   "Weapons": {
     "Main": {
@@ -97,13 +94,9 @@
       ],
       "ShootPos": {
         "Transform": "Barrel",
-        "Positions": [
-          [-1.246875, -0.54375, 7.5], [1.246875, -0.54375, 7.5], [-1.246875, 0.565625, 7.5], [1.246875, 0.565625, 7.5]
-        ],
+        "Positions": [[-1.246875, -0.54375, 7.5], [1.246875, -0.54375, 7.5], [-1.246875, 0.565625, 7.5], [1.246875, 0.565625, 7.5]],
         "BoundUpWithAmmoAmount": true,
-        "Directions": [
-          "Barrel"
-        ]
+        "Directions": ["Barrel"]
       }
     }
   },
@@ -144,5 +137,19 @@
   "VehicleIcon": "superbwarfare:textures/vehicle_icon/bl_132_icon.png",
   "ContainerIcon": "superbwarfare:textures/gui/vehicle/type/defense.png",
   "Type": "Artillery",
-  "HudType": "@Artillery"
+  "HudType": "@Artillery",
+  "Turrets": [
+    {
+      "Id": "main",
+      "YawBone": "turret",
+      "PitchBone": "barrel",
+      "Pivot": [0, 0.375, 0],
+      "BarrelPos": [0, 2.25, -0.39375],
+      "TurnSpeed": [1.25, 2],
+      "YawRange": [-514, 514],
+      "PitchRange": [-5, 85],
+      "TurnSounds": true,
+      "UseVehicleTurretHooks": true
+    }
+  ]
 }

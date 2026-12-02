@@ -1,10 +1,6 @@
 {
   "MaxHealth": 350,
   "MaxEnergy": 0,
-  "TurretPos": [0, 0.413125, 0],
-  "TurretTurnSpeed": [1.75, 1.75],
-  "TurretPitchRange": [-15, 85],
-  "BarrelPos": [0, 1.746875, 0.5175],
   "Seats": {
     "HidePassenger": true,
     "Transform": "Turret",
@@ -17,7 +13,8 @@
     "MinPitch": -15,
     "MaxPitch": 85,
     "Sensitivity": [0.42, 0.7, 0.9],
-    "Weapons": ["Main"]
+    "Weapons": ["Main"],
+    "Turrets": ["main"]
   },
   "Weapons": {
     "Main": {
@@ -138,5 +135,19 @@
   "VehicleIcon": "superbwarfare:textures/vehicle_icon/mk_42_icon.png",
   "ContainerIcon": "superbwarfare:textures/gui/vehicle/type/defense.png",
   "Type": "Artillery",
-  "HudType": "@Artillery"
+  "HudType": "@Artillery",
+  "Turrets": [
+    {
+      "Id": "main",
+      "YawBone": "turret",
+      "PitchBone": "barrel",
+      "Pivot": [0, 0.413125, 0],
+      "BarrelPos": [0, 1.746875, 0.5175],
+      "TurnSpeed": [1.75, 1.75],
+      "YawRange": [-514, 514],
+      "PitchRange": [-15, 85],
+      "TurnSounds": true,
+      "UseVehicleTurretHooks": true
+    }
+  ]
 }

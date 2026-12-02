@@ -3,11 +3,6 @@
   "MaxEnergy": 5000000,
   "MouseSensitivity": 0.25,
   "PassengerRenderScale": 0.65,
-  "TurretPos": [0, 2.355, -0.21],
-  "TurretTurnSpeed": [20, 20],
-  "TurretPitchRange": [-20, 60],
-  "BarrelPos": [0, 0, 0],
-  "TurretControllerIndex": 1,
   "OBB": [
     {
       "Size": [0.5, 0.625, 2.5],
@@ -100,7 +95,8 @@
         "EjectForce": 4
       },
       "Weapons": "PassengerGun",
-      "Sensitivity": [0.58, 0.77, 0.9]
+      "Sensitivity": [0.58, 0.77, 0.9],
+      "Turrets": ["main"]
     }
   ],
   "HudType": "@OldAircraft",
@@ -152,9 +148,7 @@
       },
       "ShootPos": {
         "Transform": "Barrel",
-        "Positions": [
-          [0, -0.01, 1]
-        ],
+        "Positions": [[0, -0.01, 1]],
         "Directions": ["Barrel"]
       }
     },
@@ -306,9 +300,24 @@
     "HasGear": false,
     "HasStukaSound": true,
     "EngineStartSound": "superbwarfare:kv_16_engine_start",
-    "EngineSoundVolume" : 0.8
+    "EngineSoundVolume": 0.8
   },
   "TerrainCompat": [[-1.388, 0, 2.414], [1.388, 0, 2.414], [0, 1.1, -4.544]],
-  "TerrainCompatRotateRate" : 0.9,
-  "EngineSound": "superbwarfare:ju_87_engine"
+  "TerrainCompatRotateRate": 0.9,
+  "EngineSound": "superbwarfare:ju_87_engine",
+  "Turrets": [
+    {
+      "Id": "main",
+      "YawBone": "turret",
+      "PitchBone": "barrel",
+      "Pivot": [0, 2.355, -0.21],
+      "BarrelPos": [0, 0, 0],
+      "TurnSpeed": [20, 20],
+      "YawRange": [-514, 514],
+      "PitchRange": [-20, 60],
+      "TurnSounds": true,
+      "DefaultYaw": 180,
+      "UseVehicleTurretHooks": true
+    }
+  ]
 }

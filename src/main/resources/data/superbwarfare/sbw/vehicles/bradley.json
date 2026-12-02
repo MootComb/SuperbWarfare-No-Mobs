@@ -64,7 +64,8 @@
         "Transform": "Vehicle",
         "Position": [0, 0.375, -5]
       },
-      "HasThermalImaging": true
+      "HasThermalImaging": true,
+      "Turrets": ["main"]
     },
     {
       "HidePassenger": true,
@@ -216,9 +217,7 @@
       ],
       "ShootPos": {
         "Transform": "Barrel",
-        "Positions": [
-          [0.287, 0, 2.628]
-        ],
+        "Positions": [[0.287, 0, 2.628]],
         "Directions": ["Barrel"]
       }
     },
@@ -353,10 +352,6 @@
     "Decrement": 0.015,
     "SteeringSpeed": 0.1
   },
-  "TurretPos": [-0.152, 2.236, -0.128],
-  "TurretTurnSpeed": [12.5, 10],
-  "TurretPitchRange": [-10, 60],
-  "BarrelPos": [0, 0.437, 0.601],
   "HasDecoy": true,
   "UpStep": 2.25,
   "RotateOffsetHeight": 2.7,
@@ -408,21 +403,37 @@
   "Type": "APC",
   "CollisionLevel": {
     "Level": 3,
-    "PowerLimits": [
-      [0, 0, true],
-      [0, 0, true],
-      [0.12, 0.07, false]
-    ]
+    "PowerLimits": [[0, 0, true], [0, 0, true], [0.12, 0.07, false]]
   },
   "EngineSound": "superbwarfare:bradley_engine",
   "HudType": "@Land",
   "TerrainCompat": [
-    [1.324, 0, 2.731], [-1.324, 0, 2.731],
-    [1.324, 0, 1.861], [-1.324, 0, 1.861],
-    [1.324, 0, 1], [-1.324, 0, 1],
-    [1.324, 0, -0.191], [-1.324, 0, -0.191],
-    [1.324, 0, -1.063], [-1.324, 0, -1.063],
-    [1.324, 0, -1.925], [-1.324, 0, -1.925]
+    [1.324, 0, 2.731],
+    [-1.324, 0, 2.731],
+    [1.324, 0, 1.861],
+    [-1.324, 0, 1.861],
+    [1.324, 0, 1],
+    [-1.324, 0, 1],
+    [1.324, 0, -0.191],
+    [-1.324, 0, -0.191],
+    [1.324, 0, -1.063],
+    [-1.324, 0, -1.063],
+    [1.324, 0, -1.925],
+    [-1.324, 0, -1.925]
   ],
-  "InertiaRotateRate": 1
+  "InertiaRotateRate": 1,
+  "Turrets": [
+    {
+      "Id": "main",
+      "YawBone": "turret",
+      "PitchBone": "barrel",
+      "Pivot": [-0.152, 2.236, -0.128],
+      "BarrelPos": [0, 0.437, 0.601],
+      "TurnSpeed": [12.5, 10],
+      "YawRange": [-514, 514],
+      "PitchRange": [-10, 60],
+      "TurnSounds": true,
+      "UseVehicleTurretHooks": true
+    }
+  ]
 }

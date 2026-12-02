@@ -1,9 +1,5 @@
 {
   "MaxHealth": 1200,
-  "TurretPos": [0, 0.453, 0],
-  "TurretTurnSpeed": [0.9, 0.9],
-  "TurretPitchRange": [-5, 45],
-  "BarrelPos": [0, 1.797, 4.95],
   "MaxEnergy": 20000000,
   "LaserColor": "0x00FF00",
   "LaserScale": 0.2,
@@ -113,7 +109,7 @@
   ],
   "Seats": {
     "HidePassenger": true,
-    "Transform" : "Turret",
+    "Transform": "Turret",
     "Position": [0, 3.3, 1.5],
     "MinPitch": -5,
     "MaxPitch": 45,
@@ -124,7 +120,8 @@
       "ZoomBone": "driver_zoom_camera"
     },
     "Weapons": ["Main"],
-    "HasThermalImaging": true
+    "HasThermalImaging": true,
+    "Turrets": ["main"]
   },
   "Weapons": {
     "Main": {
@@ -200,5 +197,19 @@
   "VehicleIcon": "superbwarfare:textures/vehicle_icon/annihilator_icon.png",
   "ContainerIcon": "superbwarfare:textures/gui/vehicle/type/defense.png",
   "Type": "Artillery",
-  "HudType": "@Artillery"
+  "HudType": "@Artillery",
+  "Turrets": [
+    {
+      "Id": "main",
+      "YawBone": "turret",
+      "PitchBone": "barrel",
+      "Pivot": [0, 0.453, 0],
+      "BarrelPos": [0, 1.797, 4.95],
+      "TurnSpeed": [0.9, 0.9],
+      "YawRange": [-514, 514],
+      "PitchRange": [-5, 45],
+      "TurnSounds": true,
+      "UseVehicleTurretHooks": true
+    }
+  ]
 }
