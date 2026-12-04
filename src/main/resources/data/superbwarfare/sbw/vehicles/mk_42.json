@@ -3,7 +3,7 @@
   "MaxEnergy": 0,
   "Seats": {
     "HidePassenger": true,
-    "Transform": "Turret",
+    "Transform": "Turret:main",
     "Position": [0, 1.886875, 0],
     "CameraBone": {
       "Bone": "driver_camera",
@@ -12,7 +12,7 @@
     },
     "MinPitch": -15,
     "MaxPitch": 85,
-    "Sensitivity": [0.42, 0.7, 0.9],
+    "Sensitivity": [0.6, 0.7, 0.8],
     "Weapons": ["Main"],
     "Turrets": ["main"]
   },
@@ -91,9 +91,9 @@
         }
       ],
       "ShootPos": {
-        "Transform": "Barrel",
+        "Transform": "Barrel:main",
         "Positions": [[0, 0, 6.375]],
-        "Directions": ["Barrel"]
+        "Directions": ["Barrel:main"]
       }
     }
   },
@@ -144,10 +144,18 @@
       "Pivot": [0, 0.413125, 0],
       "BarrelPos": [0, 1.746875, 0.5175],
       "TurnSpeed": [1.75, 1.75],
-      "YawRange": [-514, 514],
       "PitchRange": [-15, 85],
-      "TurnSounds": true,
-      "UseVehicleTurretHooks": true
+      "HasTurnSounds": true
+    }
+  ],
+  "OBB": [
+    {
+      "Part": "Turret",
+      "Turret": "main",
+      "Size": [0.5, 0.5, 0.5],
+      "Position": [0, 0, 0],
+      "Transform": "Turret:main",
+      "Rotation": "Turret:main"
     }
   ]
 }

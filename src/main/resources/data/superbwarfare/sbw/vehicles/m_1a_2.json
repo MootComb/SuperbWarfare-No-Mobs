@@ -38,32 +38,27 @@
       "Part": "Turret",
       "Size": [2.063, 0.5625, 3.0625],
       "Position": [0, 0.485, -0.875],
-      "Transform": "Turret",
-      "Rotation": "Turret"
+      "Transform": "Turret:main",
+      "Rotation": "Turret:main",
+      "Turret": "main"
     }
   ],
   "Seats": [
     {
       "HidePassenger": true,
-      "CameraPos": {
-        "Transform": "Turret",
-        "UseFixedCameraPos": true,
-        "Position": [0.688, 1.0475, 1.938],
-        "ZoomPosition": [0, 0.61, 2.5],
-        "Direction": "Barrel"
-      },
       "CameraBone": {
         "Bone": "driver_camera",
         "Direction": "barrel",
         "ZoomBone": "driver_zoom_camera"
       },
-      "Transform": "Turret",
+      "HideTurretsInAiming": ["main"],
+      "Transform": "Turret:main",
       "Position": [0.858, -0.5, 0.28],
       "Weapons": ["Cannon", "MachineGun"],
       "CanRotateHead": false,
       "MinPitch": -9,
       "MaxPitch": 20,
-      "Sensitivity": [0.45, 0.52, 0.8],
+      "Sensitivity": [0.45, 0.65, 0.8],
       "DismountInfo": {
         "Transform": "Vehicle",
         "Position": [3.5, 0.375, 0]
@@ -73,12 +68,10 @@
     },
     {
       "HidePassenger": true,
-      "Transform": "Turret",
-      "CameraPos": {
-        "Transform": "WeaponStation",
-        "UseFixedCameraPos": true,
-        "Position": [0, 0.24, 0.55],
-        "Direction": "WeaponStationBarrel"
+      "Transform": "Turret:main",
+      "CameraBone": {
+        "Bone": "gunner_camera",
+        "Direction": "passengerWeaponStationPitch"
       },
       "Position": [-0.881, -0.5, 0.43],
       "Weapons": ["PassengerMachineGun"],
@@ -90,10 +83,11 @@
         "Transform": "Vehicle",
         "Position": [-3.5, 0.375, 0]
       },
-      "HasThermalImaging": true
+      "HasThermalImaging": true,
+      "WeaponStations": "passenger"
     },
     {
-      "Transform": "Turret",
+      "Transform": "Turret:main",
       "Position": [0.61, -0.2, -0.783],
       "CanRotateBody": true,
       "RotateWithVehicle": true,
@@ -196,9 +190,9 @@
       },
       "SoundRadius": 32,
       "ShootPos": {
-        "Transform": "Barrel",
+        "Transform": "Barrel:main",
         "Positions": [[0, 0.13, 4.7]],
-        "Directions": ["Barrel"]
+        "Directions": ["Barrel:main"]
       }
     },
     "MachineGun": {
@@ -219,9 +213,9 @@
       "RecoilForce": 0.08,
       "Spread": 0.5,
       "ShootPos": {
-        "Transform": "Barrel",
+        "Transform": "Barrel:main",
         "Positions": [[-0.139, 0.245, 0.982]],
-        "Directions": ["Barrel"]
+        "Directions": ["Barrel:main"]
       },
       "Crosshair": "@VehicleCommonGun",
       "Name": "weapon.superbwarfare.7_62mm_coax",
@@ -254,9 +248,9 @@
       "ShootAnimationTime": 1,
       "AmmoType": "@HeavyAmmo",
       "ShootPos": {
-        "Transform": "WeaponStationBarrel",
+        "Transform": "StationBarrel:passenger",
         "Positions": [[0, 0.05, 2.675]],
-        "Directions": ["WeaponStationBarrel"]
+        "Directions": ["StationBarrel:passenger"]
       },
       "Crosshair": "@VehicleCommonGun",
       "Name": "weapon.superbwarfare.50_cal_gun",
@@ -286,10 +280,6 @@
     "SteeringSpeed": 0.1,
     "EngineSoundVolume": 0.6
   },
-  "PassengerWeaponStationPos": [-0.881, 1.43, 0.43],
-  "PassengerWeaponStationBarrelPos": [0, 0.492, 0.018],
-  "PassengerWeaponStationTurnSpeed": [15, 15],
-  "PassengerWeaponStationPitchRange": [-10, 66],
   "HasDecoy": true,
   "UpStep": 2.25,
   "RotateOffsetHeight": 2.75,
@@ -377,10 +367,20 @@
       "Pivot": [0, 1.89, 0],
       "BarrelPos": [0, 0.308, 1.838],
       "TurnSpeed": [3.3, 3.3],
-      "YawRange": [-514, 514],
       "PitchRange": [-9, 20],
-      "TurnSounds": true,
-      "UseVehicleTurretHooks": true
+      "HasTurnSounds": true
+    }
+  ],
+  "WeaponStations": [
+    {
+      "Id": "passenger",
+      "Turret": "main",
+      "Pivot": [-0.881, 1.43, 0.43],
+      "BarrelPos": [0, 0.492, 0.018],
+      "TurnSpeed": [15, 15],
+      "PitchRange": [-10, 66],
+      "YawBone": "passengerWeaponStationYaw",
+      "PitchBone": "passengerWeaponStationPitch"
     }
   ]
 }

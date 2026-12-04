@@ -34,24 +34,20 @@
       "Part": "Turret",
       "Size": [1.813, 0.594, 2.313],
       "Position": [0, 0.656, -0.5],
-      "Transform": "Turret",
-      "Rotation": "Turret"
+      "Transform": "Turret:main",
+      "Rotation": "Turret:main",
+      "Turret": "main"
     }
   ],
   "Seats": [
     {
       "HidePassenger": true,
-      "CameraPos": {
-        "Transform": "Barrel",
-        "ZoomPosition": [0, 0.25, 0.25],
-        "Direction": "Barrel"
-      },
       "CameraBone": {
         "Bone": "driver_camera",
-        "Direction": "Barrel",
+        "Direction": "Barrel:main",
         "ZoomBone": "driver_zoom_camera"
       },
-      "Transform": "Turret",
+      "Transform": "Turret:main",
       "Position": [0.625, -0.413, 1.063],
       "Weapons": ["Cannon", "MachineGun"],
       "CanRotateHead": false,
@@ -63,17 +59,15 @@
         "Position": [3.3, 0.375, 0]
       },
       "HasThermalImaging": true,
-      "Turrets": ["main"]
+      "Turrets": ["main"],
+      "HideTurretsInAiming": ["main"]
     },
     {
       "HidePassenger": true,
-      "Transform": "Turret",
-      "CameraPos": {
-        "UseFixedCameraPos": true,
-        "Transform": "WeaponStationBarrel",
-        "Position": [0, 0.25, 0.75],
-        "ZoomPosition": [0, 0.124, 1.523],
-        "Direction": "WeaponStationBarrel"
+      "Transform": "Turret:main",
+      "CameraBone": {
+        "Bone": "gunner_camera",
+        "Direction": "passengerWeaponStationPitch"
       },
       "Position": [-0.918, 0, -0.9],
       "Weapons": ["PassengerMachineGun"],
@@ -85,10 +79,11 @@
         "Transform": "Vehicle",
         "Position": [-3.3, 0.375, 0]
       },
-      "HasThermalImaging": true
+      "HasThermalImaging": true,
+      "WeaponStations": "passenger"
     },
     {
-      "Transform": "Turret",
+      "Transform": "Turret:main",
       "Position": [0.75, 0.15, -0.5],
       "CanRotateBody": true,
       "RotateWithVehicle": true,
@@ -191,9 +186,9 @@
       },
       "SoundRadius": 32,
       "ShootPos": {
-        "Transform": "Barrel",
+        "Transform": "Barrel:main",
         "Positions": [[0, 0, 7.15]],
-        "Directions": ["Barrel"]
+        "Directions": ["Barrel:main"]
       }
     },
     "MachineGun": {
@@ -213,9 +208,9 @@
       "RecoilForce": 0.08,
       "Spread": 0.5,
       "ShootPos": {
-        "Transform": "Barrel",
+        "Transform": "Barrel:main",
         "Positions": [[-0.132, 0.165, 0]],
-        "Directions": ["Barrel"]
+        "Directions": ["Barrel:main"]
       },
       "Crosshair": "@VehicleCommonGun",
       "CrosshairColor": "0x66FF00",
@@ -249,9 +244,9 @@
       "ShootAnimationTime": 1,
       "AmmoType": "@HeavyAmmo",
       "ShootPos": {
-        "Transform": "WeaponStationBarrel",
+        "Transform": "StationBarrel:passenger",
         "Positions": [[0, 0.124, 1.523]],
-        "Directions": ["WeaponStationBarrel"]
+        "Directions": ["StationBarrel:passenger"]
       },
       "Crosshair": "@VehicleCommonGun",
       "Name": "weapon.superbwarfare.50_cal_gun",
@@ -281,10 +276,6 @@
     "SteeringSpeed": 0.1,
     "EngineSoundVolume": 0.6
   },
-  "PassengerWeaponStationPos": [-0.918, 1.816, -1.336],
-  "PassengerWeaponStationBarrelPos": [0, 0, 0],
-  "PassengerWeaponStationTurnSpeed": [15, 15],
-  "PassengerWeaponStationPitchRange": [-10, 66],
   "HasDecoy": true,
   "UpStep": 2.25,
   "RotateOffsetHeight": 2.75,
@@ -370,12 +361,22 @@
       "Pivot": [0, 1.875, 0.25],
       "BarrelPos": [0, 0.47, 1.35],
       "TurnSpeed": [3.3, 3.3],
-      "YawRange": [-514, 514],
       "PitchRange": [-5, 20],
-      "TurnSounds": true,
       "DefaultPitch": -3,
       "CustomPitch": 3,
-      "UseVehicleTurretHooks": true
+      "HasTurnSounds": true
+    }
+  ],
+  "WeaponStations": [
+    {
+      "Id": "passenger",
+      "Turret": "main",
+      "Pivot": [-0.918, 1.816, -1.336],
+      "BarrelPos": [0, 0, 0],
+      "TurnSpeed": [15, 15],
+      "PitchRange": [-10, 66],
+      "YawBone": "passengerWeaponStationYaw",
+      "PitchBone": "passengerWeaponStationPitch"
     }
   ]
 }

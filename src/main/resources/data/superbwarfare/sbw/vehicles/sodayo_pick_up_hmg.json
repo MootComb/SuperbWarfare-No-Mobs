@@ -38,6 +38,14 @@
     {
       "Size": [1.1875, 0.094, 0.34375],
       "Position": [0, 2.15625, 0.9]
+    },
+    {
+      "Part": "Turret",
+      "Turret": "main",
+      "Size": [0.5, 0.5, 0.5],
+      "Position": [0, 0, 0],
+      "Transform": "Turret:main",
+      "Rotation": "Turret:main"
     }
   ],
   "Seats": [
@@ -70,16 +78,16 @@
       }
     },
     {
-      "Transform": "Turret",
+      "Transform": "Turret:main",
       "Position": [0, -1.4, -1],
       "MinPitch": -45,
       "MaxPitch": 85,
       "Pose": "MachineGunStand",
       "CameraPos": {
-        "Transform": "Barrel",
+        "Transform": "Barrel:main",
         "UseFixedCameraPos": true,
         "Position": [0, 0.35, -1.25],
-        "Direction": "Barrel"
+        "Direction": "Barrel:main"
       },
       "Weapons": ["MachineGun"],
       "Sensitivity": [0.7, 0.75, 1],
@@ -111,9 +119,9 @@
       "Name": "weapon.superbwarfare.50_cal_gun",
       "AmmoType": "@HeavyAmmo",
       "ShootPos": {
-        "Transform": "Barrel",
+        "Transform": "Barrel:main",
         "Positions": [[0, 0.2, 1]],
-        "Directions": ["Barrel"]
+        "Directions": ["Barrel:main"]
       },
       "Crosshair": "@NoCross",
       "SoundInfo": {
@@ -199,10 +207,8 @@
       "Pivot": [0, 2.4257, -1.198],
       "BarrelPos": [0, 0, 0],
       "TurnSpeed": [12, 12],
-      "YawRange": [-514, 514],
       "PitchRange": [-45, 85],
-      "TurnSounds": false,
-      "UseVehicleTurretHooks": true
+      "HasTurnSounds": false
     }
   ]
 }

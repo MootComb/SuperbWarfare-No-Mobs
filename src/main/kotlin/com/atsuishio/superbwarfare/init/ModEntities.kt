@@ -468,7 +468,7 @@ object ModEntities {
         .setUpdateInterval(1)
         .fireImmune()
 
-    private fun <T : Entity> fastProjectile(
+    internal fun <T : Entity> fastProjectile(
         entity: (EntityType<T>, Level) -> T,
         receiveVelocityUpdates: Boolean = false
     ): EntityType.Builder<T> = misc(entity)

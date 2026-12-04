@@ -19,7 +19,7 @@
     },
     {
       "HidePassenger": true,
-      "Transform": "Turret",
+      "Transform": "Turret:main",
       "Position": [0, 1, 0],
       "IsEnclosed": true,
       "CameraBone": {
@@ -57,9 +57,7 @@
         "Bone": "hmg_camera",
         "Direction": "move_hmgPitch",
         "ZoomBone": "hmg_camera",
-        "ZoomDirection": "move_hmgPitch",
-        "ThirdPersonBone": "hmg_3p_camera",
-        "ThirdPersonDirection": "hmg_camera"
+        "ZoomDirection": "move_hmgPitch"
       },
       "HideTurretsInAiming": ["hmg"]
     },
@@ -167,9 +165,9 @@
         }
       ],
       "ShootPos": {
-        "Transform": "Barrel",
+        "Transform": "Barrel:main",
         "Positions": [[0, 0.56175625, 9.195]],
-        "Directions": ["Barrel"]
+        "Directions": ["Barrel:main"]
       }
     },
     "MachineGun": {
@@ -178,6 +176,7 @@
       "AvailableFireModes": "Auto",
       "Spread": 0.25,
       "Projectile": "superbwarfare:projectile",
+      "DefaultZoom": 3,
       "RPM": 450,
       "Damage": 40,
       "BypassesArmor": 0.6,
@@ -190,9 +189,9 @@
       "Name": "weapon.superbwarfare.50_cal_gun",
       "AmmoType": "@HeavyAmmo",
       "ShootPos": {
-        "Transform": "Turret:hmg",
+        "Transform": "Barrel:hmg",
         "Positions": [[0.189274, -0.000372, -0.018681]],
-        "Directions": ["Turret:hmg"],
+        "Directions": ["Barrel:hmg"],
         "ViewPosition": [0.739875, 4.994, 4.6517]
       },
       "CrosshairColor": "0x66FF00",
@@ -335,15 +334,25 @@
       "Part": "Turret",
       "Size": [2.25, 1.09375, 2.28125],
       "Position": [0, 1.09375, -0.65625],
-      "Transform": "Barrel",
-      "Rotation": "Barrel"
+      "Transform": "Barrel:main",
+      "Rotation": "Barrel:main",
+      "Turret": "main"
     },
     {
       "Part": "Turret",
       "Size": [0.9375, 0.53125, 1.59375],
       "Position": [0, 0.78125, 3.21875],
-      "Transform": "Barrel",
-      "Rotation": "Barrel"
+      "Transform": "Barrel:main",
+      "Rotation": "Barrel:main",
+      "Turret": "main"
+    },
+    {
+      "Part": "Turret",
+      "Turret": "hmg",
+      "Size": [0.5, 0.5, 0.5],
+      "Position": [0, 0, 0],
+      "Transform": "Turret:hmg",
+      "Rotation": "Turret:hmg"
     }
   ],
   "Turrets": [
@@ -356,8 +365,7 @@
       "YawRange": [-225, 225],
       "PitchRange": [0, 55],
       "MaxHealth": 220,
-      "BarrelPos": [0, 0.32813125, -0.75793125],
-      "UseVehicleTurretHooks": true
+      "BarrelPos": [0, 0.32813125, -0.75793125]
     },
     {
       "Id": "hmg",
@@ -365,7 +373,7 @@
       "PitchBone": "move_hmgPitch",
       "Pivot": [0.739877, 4.501966, 4.651703],
       "TurnSpeed": [45, 45],
-      "YawRange": [-60, 60],
+      "YawRange": [-100, 100],
       "PitchRange": [-20, 60],
       "MaxHealth": 60,
       "PitchPivot": [0.550601, 4.994372, 4.670381]

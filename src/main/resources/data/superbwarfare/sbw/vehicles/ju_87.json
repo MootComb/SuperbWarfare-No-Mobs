@@ -47,6 +47,14 @@
     {
       "Size": [0.094, 0.969, 0.719],
       "Position": [0, 2.469, -4.531]
+    },
+    {
+      "Part": "Turret",
+      "Turret": "main",
+      "Size": [0.5, 0.5, 0.5],
+      "Position": [0, 0, 0],
+      "Transform": "Turret:main",
+      "Rotation": "Turret:main"
     }
   ],
   "Seats": [
@@ -147,9 +155,9 @@
         "Change": "superbwarfare:into_cannon"
       },
       "ShootPos": {
-        "Transform": "Barrel",
+        "Transform": "Barrel:main",
         "Positions": [[0, -0.01, 1]],
-        "Directions": ["Barrel"]
+        "Directions": ["Barrel:main"]
       }
     },
     "Bomb": {
@@ -313,11 +321,9 @@
       "Pivot": [0, 2.355, -0.21],
       "BarrelPos": [0, 0, 0],
       "TurnSpeed": [20, 20],
-      "YawRange": [-514, 514],
       "PitchRange": [-20, 60],
-      "TurnSounds": true,
       "DefaultYaw": 180,
-      "UseVehicleTurretHooks": true
+      "HasTurnSounds": true
     }
   ]
 }

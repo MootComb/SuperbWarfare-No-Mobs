@@ -1,5 +1,6 @@
 package com.atsuishio.superbwarfare.data.vehicle.subdata
 
+import com.atsuishio.superbwarfare.serialization.kserializer.SerializedResourceLocation
 import com.atsuishio.superbwarfare.serialization.kserializer.SerializedVec2
 import com.atsuishio.superbwarfare.serialization.kserializer.SerializedVec3
 import kotlinx.serialization.SerialName
@@ -44,8 +45,9 @@ class TurretInfo {
     @SerialName("TurnSpeed")
     var turnSpeed: SerializedVec2 = Vec2(5f, 5f)
 
+    /** 默认无水平旋转限制（显式 YawRange 仍可覆盖） */
     @SerialName("YawRange")
-    var yawRange: SerializedVec2 = Vec2(-514f, 514f)
+    var yawRange: SerializedVec2 = Vec2(-Float.MAX_VALUE, Float.MAX_VALUE)
 
     @SerialName("PitchRange")
     var pitchRange: SerializedVec2 = Vec2(-10f, 30f)
@@ -64,10 +66,12 @@ class TurretInfo {
     @SerialName("MaxHealth")
     var maxHealth: Float = 0f
 
-    @SerialName("TurnSounds")
-    var turnSounds: Boolean = true
+    /** 是否播放默认转动音效 */
+    @SerialName("HasTurnSounds")
+    var hasTurnSounds: Boolean = true
 
-    /** 该炮塔是否复用载具级旧炮塔兼容钩子（主炮塔数据设 true；普通额外炮塔 false） */
-    @SerialName("UseVehicleTurretHooks")
-    var useVehicleTurretHooks: Boolean = false
+    /** 自定义转动音效列表；非空时优先随机播放这些音效 */
+    @SerialName("TurnSounds")
+    var turnSounds: List<SerializedResourceLocation> = emptyList()
+
 }
