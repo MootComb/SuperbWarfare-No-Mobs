@@ -94,13 +94,6 @@
   "Seats": [
     {
       "HidePassenger": true,
-      "CameraPos": {
-        "Transform": "Turret:main",
-        "UseFixedCameraPos": true,
-        "Position": [0.63, 0.645, 0.52],
-        "ZoomPosition": [0, 0.67, 0.52],
-        "Direction": "Barrel:main"
-      },
       "CameraBone": {
         "Bone": "driver_camera",
         "Direction": "barrel",
@@ -354,7 +347,8 @@
       "BarrelPos": [0.109, 0.445, -0.33],
       "TurnSpeed": [15, 15],
       "PitchRange": [-8, 60],
-      "HasTurnSounds": true
+      "HasTurnSounds": true,
+      "CanBurn": true
     }
   ]
 }

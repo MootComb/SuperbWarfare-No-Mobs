@@ -26,6 +26,10 @@ class TurretInfo {
     @SerialName("PitchBone")
     var pitchBone: String = "barrel"
 
+    /** 父炮塔 Id；为空时挂在车体上。填写后本炮塔以父炮塔的 yaw mount 为基准。 */
+    @SerialName("Parent")
+    var parent: String = ""
+
     @SerialName("Pivot")
     var pivot: SerializedVec3 = Vec3.ZERO
 
@@ -36,6 +40,10 @@ class TurretInfo {
     /** 车体/炮塔整体自定义俯仰补偿（旧 TurretCustomPitch） */
     @SerialName("CustomPitch")
     var customPitch: Float = 0f
+
+    /** 炮塔安装横滚角（度），会影响自身及所有子炮塔的旋转基准。 */
+    @SerialName("CustomRoll")
+    var customRoll: Float = 0f
 
     /** 独立俯仰轴枢轴（模型单位/数据坐标）；为空时退回 Pivot */
     @SerialName("PitchPivot")
@@ -49,6 +57,10 @@ class TurretInfo {
     @SerialName("YawRange")
     var yawRange: SerializedVec2 = Vec2(-Float.MAX_VALUE, Float.MAX_VALUE)
 
+    /** 是否允许在载具濒毁时独立起火。默认关闭，仅地面装甲主炮塔开启。 */
+    @SerialName("CanBurn")
+    var canBurn: Boolean = false
+
     /** 炮塔双稳：false 时炮塔偏航/俯仰会随车体旋转，不保持世界朝向。 */
     @SerialName("Stabilized")
     var stabilized: Boolean = true
@@ -56,13 +68,10 @@ class TurretInfo {
     @SerialName("PitchRange")
     var pitchRange: SerializedVec2 = Vec2(-10f, 30f)
 
-    @SerialName("DefaultYaw")
-    var defaultYaw: Float = 0f
-
     @SerialName("DefaultPitch")
     var defaultPitch: Float = 0f
 
-    /** [pitch, yaw]（度），以载具 lookAngle 为基准的初始炮管方向；优先于 DefaultYaw/DefaultPitch */
+    /** [pitch, yaw]（度），以载具 lookAngle 为基准的初始炮管方向；未配置时回退 DefaultPitch */
     @SerialName("DefaultBarrelDirection")
     var defaultBarrelDirection: SerializedVec2? = null
 
@@ -77,5 +86,6 @@ class TurretInfo {
     /** 自定义转动音效列表；非空时优先随机播放这些音效 */
     @SerialName("TurnSounds")
     var turnSounds: List<SerializedResourceLocation> = emptyList()
+
 
 }
